@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <meta name="description" content="Visor interactivo del separador magnético suspendido RCYD-6 de 24 pulgadas.">
+  <title>RCYD-6 / 24″ · Visor de funcionamiento</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2528'/%3E%3Cpath d='M7 24L13 8h3l-6 16zm7 0 6-16h3l-6 16zm7 0 6-16h3l-6 16z' fill='%23edae52'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="./" aria-label="RCYD-6, inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>RCYD<span class="brand-separator">/</span>6</span></a>
+      <nav aria-label="Contenido"><a href="#visor" aria-current="page">Visor 3D</a><a href="#materiales">Materiales</a></nav>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="introduction" aria-labelledby="title">
+      <div>
+        <p class="kicker">Separador magnético suspendido</p>
+        <h1 id="title">RCYD-6 <span>24″</span></h1>
+        <p class="lead">Explora el conjunto, sigue la extracción y revisa cómo trabaja la descarga.</p>
+      </div>
+      <div class="revision"><span aria-hidden="true"></span> R05 · Modelo de estudio</div>
+    </section>
+
+    <section id="visor" class="viewer-layout" aria-label="Visor interactivo del separador">
+      <div class="view-box">
+        <div class="view-top">
+          <div class="mode-tabs" aria-label="Modo de visualización">
+            <button type="button" data-mode="assembly" aria-pressed="true">Conjunto</button>
+            <button type="button" data-mode="operation" aria-pressed="false">Operación</button>
+            <button type="button" data-mode="exploded" aria-pressed="false">Despiece</button>
+            <button type="button" data-mode="impact" aria-pressed="false">Impacto</button>
+          </div>
+          <p id="camera-view">Isométrica</p>
+        </div>
+        <div id="scene" role="region" aria-label="Modelo 3D del RCYD-6. Arrastra para girar y usa la rueda para acercar." tabindex="0"></div>
+        <div id="loading" class="model-status" role="status">Cargando geometría 3D…</div>
+        <div class="camera-tools" aria-label="Controles de cámara">
+          <button type="button" id="reset-camera" aria-label="Restablecer vista" title="Restablecer vista">⌂</button>
+          <button type="button" id="zoom-in" aria-label="Acercar" title="Acercar">+</button>
+          <button type="button" id="zoom-out" aria-label="Alejar" title="Alejar">−</button>
+        </div>
+        <div class="view-bottom">
+          <span>Arrastra para girar · Rueda para acercar</span>
+          <button type="button" id="edges" aria-pressed="true"><span aria-hidden="true">◇</span> Aristas</button>
+        </div>
+      </div>
+
+      <aside class="controls" aria-label="Funcionamiento y componentes">
+        <header class="panel-head">
+          <p class="kicker">Secuencia de operación</p>
+          <h2 id="stage-title">Captación</h2>
+          <p id="stage-detail">La faja principal lleva el material bajo el módulo magnético.</p>
+        </header>
+        <div class="animation-controls">
+          <button type="button" class="play" id="play"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Reproducir</span></button>
+          <button type="button" class="time-reset" id="reset-time" aria-label="Volver al inicio de la secuencia" title="Volver al inicio">↺</button>
+          <div class="time-row"><label for="timeline">Avance</label><output id="elapsed" for="timeline">0,00 s</output></div>
+          <input id="timeline" type="range" min="0" max="2.09" step="0.01" value="0" aria-label="Tiempo de la animación">
+          <div class="stage-list" aria-label="Ir a una etapa del ciclo">
+            <button type="button" data-stage="0" aria-pressed="true">Captación</button>
+            <button type="button" data-stage="1" aria-pressed="false">Arrastre</button>
+            <button type="button" data-stage="2" aria-pressed="false">Descarga</button>
+          </div>
+        </div>
+        <details class="layers" open>
+          <summary>Componentes visibles</summary>
+          <div id="layer-list">
+            <label><input type="checkbox" data-group="structure" checked><i class="swatch steel"></i> Puente y bastidor</label>
+            <label><input type="checkbox" data-group="guards" checked><i class="swatch amber"></i> Guardas</label>
+            <label><input type="checkbox" data-group="magnet" checked><i class="swatch silver"></i> Módulo magnético</label>
+            <label><input type="checkbox" data-group="drive" checked><i class="swatch graphite"></i> Accionamiento y banda</label>
+            <label><input type="checkbox" data-group="receiver" checked><i class="swatch teal"></i> Receptor y bandeja</label>
+          </div>
+        </details>
+        <p id="model-info" class="panel-foot">Vista de ingeniería para revisión del funcionamiento.</p>
+      </aside>
+    </section>
+
+    <dl class="operating-data" aria-label="Datos operativos de referencia">
+      <div><dt>Faja de planta</dt><dd>1,50 <span>m/s</span></dd></div>
+      <div><dt>Banda separadora</dt><dd>1,865 <span>m/s</span></dd></div>
+      <div><dt>Captura simulada</dt><dd>4,0 <span>kg por barra</span></dd></div>
+      <div><dt>Impacto de contraste</dt><dd>60 <span>J</span></dd></div>
+    </dl>
+
+    <section id="materiales" class="materials" aria-labelledby="materials-title">
+      <div><p class="kicker">Compra y taller</p><h2 id="materials-title">Materiales estandarizados</h2></div>
+      <div id="materials-changes" class="material-content"><p>Cargando los cambios de esta revisión…</p></div>
+    </section>
+    <footer class="site-footer"><span>RCYD-6 / 24″</span><span>Visualización de estudio. La fabricación requiere liberación de ingeniería.</span></footer>
+  </main>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>
