@@ -24,8 +24,8 @@ const looks = {
   polymer: [0x292e2d, .03, .88], receiver: [0x849d9b, .37, .43],
 };
 const modes = {
-  assembly: { target: [65, 225, 0], camera: [3450, 2460, 3840], scale: 1070, label: 'Isométrica' },
-  operation: { target: [155, 55, 0], camera: [2720, 1640, 3630], scale: 990, label: 'Operación transversal' },
+  assembly: { target: [65, 250, 0], camera: [3450, 2485, 3840], scale: 1230, halfWidth: 1370, label: 'Isométrica' },
+  operation: { target: [155, 160, 0], camera: [2720, 1745, 3630], scale: 1290, halfWidth: 1400, label: 'Operación transversal' },
   exploded: { target: [130, 245, 0], camera: [3680, 2450, 3720], scale: 1220, label: 'Separación de conjuntos' },
   impact: { target: [920, -192, 15], camera: [1870, 370, 1600], scale: 505, label: 'Detalle de la descarga' },
 };
@@ -103,7 +103,8 @@ function resize() {
   const height = view.clientHeight;
   if (!width || !height || !renderer) return;
   const ratio = width / height;
-  const halfHeight = settings.scale * Math.max(1, 1.28 / ratio);
+  const minHalfWidth = settings.halfWidth ?? settings.scale * 1.28;
+  const halfHeight = Math.max(settings.scale, minHalfWidth / ratio);
   camera.left = -halfHeight * ratio;
   camera.right = halfHeight * ratio;
   camera.top = halfHeight;
